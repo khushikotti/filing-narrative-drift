@@ -257,6 +257,13 @@ with tab1:
         }
 
         def render_forecast_panel(fi):
+            # the model occasionally returns forecast_impact as a JSON string
+            # instead of a nested object; parse it if so before checking its shape
+            if isinstance(fi, str):
+                try:
+                    fi = json.loads(fi)
+                except Exception:
+                    fi = None
             if not fi or not isinstance(fi, dict) or not fi.get("line_item"):
                 st.markdown("""
                 <div style="border:1px dashed #D8D9DE;border-radius:6px;padding:16px;height:100%;
